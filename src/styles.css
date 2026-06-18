@@ -1,0 +1,147 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-copper: var(--copper);
+  --color-copper-foreground: var(--copper-foreground);
+  --color-flame: var(--flame);
+
+  --font-display: "Archivo Black", "Oswald", system-ui, sans-serif;
+  --font-sans: "Oswald", "Inter", system-ui, sans-serif;
+
+  --shadow-elegant: 0 20px 50px -20px color-mix(in oklab, #000 50%, transparent);
+  --shadow-card: 0 4px 24px -8px color-mix(in oklab, #000 25%, transparent);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Palette: nero elegante, arancione bruciato */
+  --anthracite: oklch(0.15 0.012 250);
+  --warm-white: oklch(0.94 0.005 80);
+  --light-gray: oklch(0.10 0.008 260);
+
+  --background: oklch(0.055 0.008 260);
+  --foreground: oklch(0.94 0.005 80);
+
+  --card: oklch(0.10 0.01 250);
+  --card-foreground: oklch(0.94 0.005 80);
+  --popover: oklch(0.10 0.01 250);
+  --popover-foreground: oklch(0.94 0.005 80);
+
+  --primary: oklch(0.94 0.005 80);
+  --primary-foreground: oklch(0.055 0.008 260);
+
+  --secondary: oklch(0.14 0.01 250);
+  --secondary-foreground: oklch(0.94 0.005 80);
+
+  --muted: oklch(0.14 0.01 250);
+  --muted-foreground: oklch(0.55 0.01 250);
+
+  --copper: oklch(0.64 0.16 45);
+  --copper-foreground: oklch(0.99 0 0);
+  --flame: oklch(0.60 0.19 38);
+
+  --accent: var(--copper);
+  --accent-foreground: oklch(0.99 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: oklch(0.18 0.01 250);
+  --input: oklch(0.16 0.01 250);
+  --ring: var(--copper);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; text-transform: none; }
+}
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 1200px;
+}
+
+@utility btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: var(--copper);
+  color: var(--copper-foreground);
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px -4px color-mix(in oklab, var(--copper) 50%, transparent);
+  &:hover { transform: translateY(-1px); filter: brightness(1.08); }
+}
+
+@utility btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: var(--anthracite);
+  color: var(--warm-white);
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  &:hover { transform: translateY(-1px); background: color-mix(in oklab, var(--anthracite) 92%, white); }
+}
+
+@utility btn-outline {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  background: transparent;
+  color: var(--warm-white);
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1.5px solid oklch(0.4 0.01 250);
+  transition: all 0.2s ease;
+  &:hover { background: var(--warm-white); color: var(--background); }
+}
+
+@utility section-pad {
+  padding-block: 5rem;
+  @media (min-width: 768px) { padding-block: 7rem; }
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
